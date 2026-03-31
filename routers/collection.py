@@ -39,7 +39,7 @@ def replace_collection(body: CollectionDict, user_id: str = Depends(get_current_
     return body
 
 
-@router.patch("/{sticker_num}", response_model=dict)
+@router.put("/{sticker_num}", response_model=dict)
 def patch_sticker(
     sticker_num: int,
     body: StickerPatch,

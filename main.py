@@ -1,7 +1,7 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from config import settings
-from routers import collection, trades
+from routers import collection
 
 app = FastAPI(
     title="Panini 2026 Tracker API",
@@ -17,8 +17,6 @@ app.add_middleware(
 )
 
 app.include_router(collection.router, prefix="/collection", tags=["collection"])
-app.include_router(trades.router,     prefix="/trades",     tags=["trades"])
-
 
 @app.get("/health")
 def health():
